@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galerie — Ink & Soul Studio Lyon</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="galerie.css" />
+</head>
+<body>
+  <div class="page-loader"><div class="loader__logo">Ink &amp; Soul</div><div class="loader__bar-wrap"><div class="loader__bar"></div></div></div>
+  <div class="cursor"></div><div class="cursor-follower"></div>
+  <div class="mobile-overlay"></div>
+  <nav class="mobile-menu">
+    <a href="index.html">Accueil</a><a href="galerie.html">Galerie</a><a href="artistes.html">Artistes</a><a href="styles.html">Styles</a><a href="contact.html">Contact</a>
+  </nav>
+  <header class="nav">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo">Ink &amp; Soul<span>Studio — Lyon</span></a>
+        <ul class="nav__links">
+          <li><a href="index.html">Accueil</a></li><li><a href="galerie.html" class="active">Galerie</a></li><li><a href="artistes.html">Artistes</a></li><li><a href="styles.html">Styles</a></li><li><a href="contact.html">Contact</a></li>
+        </ul>
+        <a href="contact.html" class="nav__cta">Prendre RDV</a>
+        <button class="nav__burger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="gallery-page">
+      <div class="container">
+        <div class="gallery-page__header">
+          <div class="section-label reveal">Portfolio</div>
+          <h1 class="section-title reveal reveal-delay-1">Notre galerie</h1>
+          <p class="reveal reveal-delay-2">Explorez nos réalisations. Chaque pièce est unique, créée sur-mesure.</p>
+        </div>
+        <div class="gallery-filters reveal reveal-delay-3">
+          <button class="filter-btn active" data-filter="all">Tous</button>
+          <button class="filter-btn" data-filter="fineline">Fine Line</button>
+          <button class="filter-btn" data-filter="blackgrey">Black &amp; Grey</button>
+          <button class="filter-btn" data-filter="geo">Géométrique</button>
+          <button class="filter-btn" data-filter="dotwork">Dotwork</button>
+          <button class="filter-btn" data-filter="realisme">Réalisme</button>
+          <button class="filter-btn" data-filter="japonais">Japonais</button>
+        </div>
+        <div class="masonry-grid">
+          <div class="masonry-item" data-cat="fineline"><div class="masonry-item__inner" style="background:linear-gradient(145deg,#141010,#0a0808);aspect-ratio:3/4;" data-label="Fine Line · Avant-bras"></div><div class="gallery-item__hover"><span>Fine Line</span></div></div>
+          <div class="masonry-item" data-cat="blackgrey"><div class="masonry-item__inner" style="background:linear-gradient(145deg,#101014,#080810);aspect-ratio:1;" data-label="B&amp;G · Épaule"></div><div class="gallery-item__hover"><span>Black &amp; Grey</span></div></div>
+          <div class="masonry-item" data-cat="geo"><div class="masonry-item__inner" style="background:linear-gradient(145deg,#141414,#0d0d0d);aspect-ratio:4/3;" data-label="Géométrique · Dos"></div><div class="gallery-item__hover"><span>Géométrique</span></div></div>
+          <div class="masonry-item" data-cat="dotwork"><div class="masonry-item__inner" style="background:linear-gradient(145deg,#101410,#080d08);aspect-ratio:1;" data-label="Dotwork · Bras"></div><div class="gallery-item__hover"><span>Dotwork</span></div></div>
+          <div class="masonry-item" data-cat="realisme"><div class="masonry-item__inner" style="background:linear-gradient(145deg,#141010,#0c0808);aspect-ratio:3/4;" data-label="Réalisme · Portrait"></div><div class="gallery-item__hover"><span>Réalisme</span></div></div>
+          <div class="masonry-item" data-cat="japonais"><div class="masonry-item__inner" style="background:linear-gradient(145deg,#101214,#080b0d);aspect-ratio:2/3;" data-label="Japonais · Sleeve"></div><div class="gallery-item__hover"><span>Japonais</span></div></div>
+          <div class="masonry-item" data-cat="fineline"><div class="masonry-item__inner" style="background:linear-gradient(145deg,#121014,#0a080c);aspect-ratio:1;" data-label="Fine Line · Cheville"></div><div class="gallery-item__hover"><span>Fine Line</span></div></div>
+          <div class="masonry-item" data-cat="blackgrey"><div class="masonry-item__inner" style="background:linear-gradient(145deg,#141210,#0c0a08);aspect-ratio:4/5;" data-label="B&amp;G · Avant-bras"></div><div class="gallery-item__hover"><span>Black &amp; Grey</span></div></div>
+          <div class="masonry-item" data-cat="geo"><div class="masonry-item__inner" style="background:linear-gradient(145deg,#141414,#0c0c0c);aspect-ratio:1;" data-label="Géométrique · Bras"></div><div class="gallery-item__hover"><span>Géométrique</span></div></div>
+          <div class="masonry-item" data-cat="dotwork"><div class="masonry-item__inner" style="background:linear-gradient(145deg,#101410,#080d08);aspect-ratio:3/4;" data-label="Dotwork · Dos"></div><div class="gallery-item__hover"><span>Dotwork</span></div></div>
+          <div class="masonry-item" data-cat="realisme"><div class="masonry-item__inner" style="background:linear-gradient(145deg,#120f0f,#0d0808);aspect-ratio:1;" data-label="Réalisme · Animal"></div><div class="gallery-item__hover"><span>Réalisme</span></div></div>
+          <div class="masonry-item" data-cat="japonais"><div class="masonry-item__inner" style="background:linear-gradient(145deg,#101214,#080b0d);aspect-ratio:4/5;" data-label="Japonais · Cuisse"></div><div class="gallery-item__hover"><span>Japonais</span></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container"><div class="footer__bottom"><span>&copy; 2025 Ink &amp; Soul. Tous droits réservés.</span></div></div></footer>
+  <script src="main.js"></script>
+  <script src="galerie.js"></script>
+</body>
+</html>

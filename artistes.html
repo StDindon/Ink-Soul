@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ink & Soul — L'Équipe</title>
+  <meta name="description" content="Rencontrez les artistes passionnés du studio Ink & Soul à Lyon." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ========= PAGE ARTISTES ========= */
+
+    .artists-hero {
+      position: relative;
+      min-height: 50vh;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 5rem;
+      overflow: hidden;
+    }
+
+    .artists-hero__bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 80% 50%, rgba(139,26,26,0.15) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.05) 0%, transparent 50%),
+        var(--black-deep);
+    }
+
+    .artists-hero__bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+
+    .artists-hero__content {
+      position: relative;
+      z-index: 2;
+      padding-top: var(--nav-h);
+    }
+
+    .artists-hero__eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .artists-hero__eyebrow span {
+      font-family: var(--font-heading);
+      font-size: 0.65rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .artists-hero__eyebrow .line {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(to right, var(--gold), transparent);
+    }
+
+    .artists-hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+    }
+
+    .artists-hero__title em {
+      font-style: normal;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--gold);
+    }
+
+    .artists-hero__sub {
+      font-size: 0.9rem;
+      color: var(--white-muted);
+      margin-top: 2rem;
+      max-width: 400px;
+      letter-spacing: 0.05em;
+      line-height: 1.8;
+    }
+
+    /* ========= FEATURED ARTIST ========= */
+    .featured-artist {
+      position: relative;
+      background: var(--black-soft);
+      border-top: 1px solid var(--border);
+    }
+
+    .featured-artist__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 85vh;
+    }
+
+    @media (max-width: 900px) {
+      .featured-artist__inner {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+    }
+
+    .featured-artist__visual {
+      position: relative;
+      overflow: hidden;
+      background: var(--black-card);
+    }
+
+    .featured-artist__img {
+      width: 100%;
+      height: 100%;
+      min-height: 500px;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(20%);
+      transition: filter 0.6s ease, transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+
+    .featured-artist__visual:hover .featured-artist__img {
+      filter: grayscale(0%);
+      transform: scale(1.03);
+    }
+
+    .featured-artist__visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to right,
+        transparent 60%,
+        var(--black-soft) 100%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @media (max-width: 900px) {
+      .featured-artist__visual::after {
+        background: linear-gradient(to bottom, transparent 60%, var(--black-soft) 100%);
+      }
+    }
+
+    .featured-artist__num {
+      position: absolute;
+      top: 2rem;
+      left: 2rem;
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      opacity: 0.7;
+      z-index: 2;
+    }
+
+    .featured-artist__badge {
+      position: absolute;
+      bottom: 2rem;
+      left: 2rem;
+      background: var(--gold);
+      color: var(--black);
+      padding: 0.5rem 1rem;
+      font-family: var(--font-heading);
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .featured-artist__content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 4rem;
+      position: relative;
+    }
+
+    @media (max-width: 768px) {
+      .featured-artist__content {
+        padding: 3rem 1.5rem;
+      }
+    }
+
+    .featured-artist__label {
+      font-family: var(--font-heading);
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .featured-artist__label::before {
+      content: '';
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .featured-artist__name {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      color: var(--white);
+    }
+
+    .featured-artist__role {
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--white-muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .featured-artist__bio {
+      font-size: 0.95rem;
+      color: var(--white-dim);
+      line-height: 1.9;
+      margin-bottom: 3rem;
+      max-width: 420px;
+    }
+
+    .featured-artist__specialties {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 3rem;
+    }
+
+    .specialty-tag {
+      font-family: var(--font-heading);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--border);
+      color: var(--white-dim);
+      transition: all var(--transition);
+    }
+
+    .specialty-tag:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .featured-artist__stats {
+      display: flex;
+      gap: 3rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .featured-artist__stat .num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--gold);
+      font-weight: 700;
+      display: block;
+      line-height: 1;
+    }
+
+    .featured-artist__stat .lbl {
+      font-family: var(--font-heading);
+      font-size: 0.55rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--white-muted);
+      margin-top: 0.4rem;
+      display: block;
+    }
+
+    /* ========= ARTISTS GRID ========= */
+    .artists-grid-section {
+      background: var(--black);
+      padding: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .artists-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-left: 1px solid var(--border);
+    }
+
+    @media (max-width: 900px) {
+      .artists-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .artist-card {
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+    }
+
+    .artist-card__visual {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: var(--black-card);
+    }
+
+    .artist-card__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(30%);
+      transition: filter 0.6s ease, transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+
+    .artist-card:hover .artist-card__img {
+      filter: grayscale(0%);
+      transform: scale(1.05);
+    }
+
+    .artist-card__visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .artist-card__num {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--white);
+      opacity: 0.06;
+      line-height: 1;
+      z-index: 2;
+      transition: opacity 0.4s ease;
+    }
+
+    .artist-card:hover .artist-card__num {
+      opacity: 0.15;
+    }
+
+    .artist-card__quick {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      right: 1.5rem;
+      z-index: 2;
+    }
+
+    .artist-card__quick-name {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .artist-card__quick-role {
+      font-family: var(--font-heading);
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .artist-card__content {
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--black-card);
+    }
+
+    .artist-card__bio {
+      font-size: 0.82rem;
+      color: var(--white-muted);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .artist-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .artist-card__tag {
+      font-family: var(--font-heading);
+      font-size: 0.55rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--border);
+      color: var(--white-muted);
+      transition: all 0.3s ease;
+    }
+
+    .artist-card:hover .artist-card__tag {
+      border-color: rgba(201,168,76,0.3);
+      color: var(--white-dim);
+    }
+
+    /* ========= CTA EQUIPE ========= */
+    .team-cta {
+      background: var(--black-soft);
+      border-top: 1px solid var(--border);
+      padding: 6rem 0;
+      text-align: center;
+    }
+
+    .team-cta p {
+      color: var(--white-muted);
+      font-size: 0.9rem;
+      margin: 1.5rem auto 2.5rem;
+      max-width: 400px;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-loader">
+    <div class="loader__logo">Ink &amp; Soul</div>
+    <div class="loader__bar-wrap"><div class="loader__bar"></div></div>
+  </div>
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+  <div class="mobile-overlay"></div>
+
+  <nav class="mobile-menu">
+    <a href="index.html">Accueil</a>
+    <a href="galerie.html">Galerie</a>
+    <a href="artistes.html">Artistes</a>
+    <a href="styles.html">Styles</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <header class="nav">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo">Ink &amp; Soul<span>Studio — Lyon</span></a>
+        <ul class="nav__links">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="galerie.html">Galerie</a></li>
+          <li><a href="artistes.html" class="active">Artistes</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <a href="contact.html" class="nav__cta">Prendre RDV</a>
+        <button class="nav__burger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="artists-hero">
+      <div class="artists-hero__bg"></div>
+      <div class="container">
+        <div class="artists-hero__content">
+          <div class="artists-hero__eyebrow reveal">
+            <span>4 Artistes · Studio Lyon</span>
+            <div class="line"></div>
+          </div>
+          <h1 class="artists-hero__title reveal reveal-delay-1">
+            <em>L'Équipe</em><br>Ink &amp; Soul
+          </h1>
+          <p class="artists-hero__sub reveal reveal-delay-2">
+            Des artistes d'exception réunis sous le même toit. Chacun avec sa vision, tous unis par la passion du tatouage d'art.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED ARTIST -->
+    <section class="featured-artist">
+      <div class="featured-artist__inner">
+        <div class="featured-artist__visual reveal">
+          <span class="featured-artist__num">01 / 04</span>
+          <img
+            src="https://images.unsplash.com/photo-1607346256330-dee7af15f7c5?w=900&q=80"
+            alt="Marcus Delacroix"
+            class="featured-artist__img"
+          />
+          <span class="featured-artist__badge">Artiste Principal</span>
+        </div>
+
+        <div class="featured-artist__content reveal reveal-delay-1">
+          <div class="featured-artist__label">Fondateur &amp; Directeur Artistique</div>
+          <h2 class="featured-artist__name">Marcus<br>Delacroix</h2>
+          <div class="featured-artist__role">Tatoueur · 12 ans d'expérience</div>
+          <p class="featured-artist__bio">
+            Formé à Paris avant de s'installer à Lyon en 2015, Marcus a fondé Ink &amp; Soul avec une conviction : le tatouage est un art à part entière. Sa maîtrise du réalisme noir et gris lui a valu une reconnaissance internationale et des collaborations avec les plus grandes conventions européennes.
+          </p>
+          <div class="featured-artist__specialties">
+            <span class="specialty-tag">Réalisme</span>
+            <span class="specialty-tag">Black &amp; Grey</span>
+            <span class="specialty-tag">Portraits</span>
+            <span class="specialty-tag">Cover-up</span>
+          </div>
+          <div class="featured-artist__stats">
+            <div class="featured-artist__stat">
+              <span class="num">500+</span>
+              <span class="lbl">Pièces réalisées</span>
+            </div>
+            <div class="featured-artist__stat">
+              <span class="num">12</span>
+              <span class="lbl">Ans d'expérience</span>
+            </div>
+            <div class="featured-artist__stat">
+              <span class="num">8</span>
+              <span class="lbl">Prix remportés</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARTISTS GRID -->
+    <section class="artists-grid-section">
+      <div class="artists-grid">
+
+        <!-- Artiste 2 -->
+        <div class="artist-card reveal">
+          <div class="artist-card__visual">
+            <span class="artist-card__num">02</span>
+            <img
+              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80"
+              alt="Sofia Raine"
+              class="artist-card__img"
+            />
+            <div class="artist-card__quick">
+              <div class="artist-card__quick-name">Sofia Raine</div>
+              <div class="artist-card__quick-role">Fine Line · Aquarelle</div>
+            </div>
+          </div>
+          <div class="artist-card__content">
+            <p class="artist-card__bio">Spécialiste du fine line et de l'aquarelle, Sofia crée des pièces d'une délicatesse rare. Ses motifs botaniques et floraux sont reconnaissables entre mille.</p>
+            <div class="artist-card__tags">
+              <span class="artist-card__tag">Fine Line</span>
+              <span class="artist-card__tag">Aquarelle</span>
+              <span class="artist-card__tag">Botanique</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Artiste 3 -->
+        <div class="artist-card reveal reveal-delay-1">
+          <div class="artist-card__visual">
+            <span class="artist-card__num">03</span>
+            <img
+              src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80"
+              alt="Kaïro Tessier"
+              class="artist-card__img"
+            />
+            <div class="artist-card__quick">
+              <div class="artist-card__quick-name">Kaïro Tessier</div>
+              <div class="artist-card__quick-role">Géométrique · Dotwork</div>
+            </div>
+          </div>
+          <div class="artist-card__content">
+            <p class="artist-card__bio">Architecte de formation reconverti tatoueur, Kaïro apporte une rigueur géométrique unique. Ses mandalas et compositions dotwork sont d'une précision millimétrée.</p>
+            <div class="artist-card__tags">
+              <span class="artist-card__tag">Géométrique</span>
+              <span class="artist-card__tag">Dotwork</span>
+              <span class="artist-card__tag">Mandala</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Artiste 4 -->
+        <div class="artist-card reveal reveal-delay-2">
+          <div class="artist-card__visual">
+            <span class="artist-card__num">04</span>
+            <img
+              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&q=80"
+              alt="Yuki Morand"
+              class="artist-card__img"
+            />
+            <div class="artist-card__quick">
+              <div class="artist-card__quick-name">Yuki Morand</div>
+              <div class="artist-card__quick-role">Japonais · Neo-Trad</div>
+            </div>
+          </div>
+          <div class="artist-card__content">
+            <p class="artist-card__bio">D'origine japonaise, Yuki maîtrise les codes du tatouage traditionnel nippon tout en y intégrant une sensibilité moderne. Ses dragons et carpes koï sont légendaires à Lyon.</p>
+            <div class="artist-card__tags">
+              <span class="artist-card__tag">Japonais</span>
+              <span class="artist-card__tag">Neo-Trad</span>
+              <span class="artist-card__tag">Old School</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="team-cta">
+      <div class="container">
+        <div class="section-label reveal" style="justify-content:center; margin-bottom:1.5rem;">
+          Rejoindre l'aventure
+        </div>
+        <h2 class="section-title reveal reveal-delay-1">Vous êtes tatoueur ?<br><span class="gold-text">Rejoignez l'équipe.</span></h2>
+        <p class="reveal reveal-delay-2">Nous cherchons des artistes passionnés partageant nos valeurs d'excellence et de créativité. Envoyez-nous votre portfolio.</p>
+        <a href="contact.html" class="btn-primary reveal reveal-delay-3"><span>Envoyer mon portfolio</span></a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__main">
+        <div class="footer__brand">
+          <span class="footer__logo">Ink &amp; Soul</span>
+          <span class="footer__tagline">Studio de Tatouage — Lyon</span>
+          <p>Studio d'art corporel haut de gamme au coeur de Lyon. Tatouages sur-mesure, artistes passionnés, résultats exceptionnels.</p>
+        </div>
+        <div class="footer__col"><h4>Navigation</h4><ul><li><a href="index.html">Accueil</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="artistes.html">Artistes</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div class="footer__col"><h4>Contact</h4><ul><li><a href="#">12 Rue des Artistes, 69001 Lyon</a></li><li><a href="tel:+33600000000">+33 6 00 00 00 00</a></li><li><a href="mailto:contact@inkandsoul.fr">contact@inkandsoul.fr</a></li><li><a href="#">Lun–Sam · 10h–19h</a></li></ul></div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2025 Ink &amp; Soul. Tous droits réservés.</span>
+        <div class="footer__social">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+// =============================================
+// CONTACT PAGE STYLES
+// =============================================
+
+.contact-hero {
+  padding-top: calc(var(--nav-h) + 80px);
+  padding-bottom: 120px;
+  min-height: 100vh;
+
+  .contact-hero__inner {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 6rem;
+    align-items: start;
+
+    @media (max-width: 1000px) {
+      grid-template-columns: 1fr;
+      gap: 4rem;
+    }
+  }
+
+  .contact-hero__text {
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+
+    .section-label { margin-bottom: 1.5rem; }
+    .section-title { margin-bottom: 1.5rem; }
+
+    p {
+      color: var(--white-dim);
+      font-size: 0.95rem;
+      margin-bottom: 3rem;
+      line-height: 1.8;
+    }
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+
+    .contact-info__item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+
+      .contact-info__icon {
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        color: var(--gold);
+
+        svg { width: 18px; height: 18px; }
+      }
+
+      div {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+
+        strong {
+          font-family: var(--font-heading);
+          font-size: 0.7rem;
+          letter-spacing: 0.2em;
+          text-transform: uppercase;
+          color: var(--white);
+        }
+
+        span {
+          font-size: 0.875rem;
+          color: var(--white-muted);
+        }
+      }
+    }
+  }
+}
+
+// FORM
+.contact-form-wrap {
+  background: var(--black-card);
+  border: 1px solid var(--border);
+  padding: 3rem;
+
+  @media (max-width: 560px) {
+    padding: 2rem 1.5rem;
+  }
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+
+    @media (max-width: 560px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+
+    label {
+      font-family: var(--font-heading);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+    }
+
+    input, textarea, select {
+      background: var(--black-soft);
+      border: 1px solid var(--border);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      padding: 0.875rem 1rem;
+      outline: none;
+      transition: border-color var(--transition), background var(--transition);
+      width: 100%;
+      appearance: none;
+
+      &::placeholder { color: var(--white-muted); }
+
+      &:focus {
+        border-color: var(--gold);
+        background: rgba(201, 168, 76, 0.03);
+      }
+    }
+
+    textarea { resize: vertical; }
+  }
+
+  .select-wrap {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 4px solid transparent;
+      border-top-color: var(--gold);
+      pointer-events: none;
+    }
+  }
+
+  .form-group--file {
+    .file-drop {
+      border: 1px dashed var(--border);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      text-align: center;
+      position: relative;
+      cursor: none;
+      transition: border-color var(--transition), background var(--transition);
+
+      svg {
+        width: 32px;
+        height: 32px;
+        color: var(--white-muted);
+      }
+
+      span {
+        font-size: 0.8rem;
+        color: var(--white-muted);
+
+        u { color: var(--gold); text-decoration: underline; }
+      }
+
+      input[type="file"] {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+        padding: 0;
+        border: none;
+      }
+
+      &:hover {
+        border-color: var(--gold);
+        background: rgba(201, 168, 76, 0.03);
+      }
+    }
+  }
+
+  .btn-full {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    padding: 1.25rem;
+    font-size: 0.8rem;
+  }
+}
