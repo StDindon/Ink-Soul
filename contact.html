@@ -67,25 +67,53 @@
               <div class="form-row">
                 <div class="form-group">
                   <label>Prénom *</label>
-                  <input type="text" placeholder="Votre prénom" required />
+                  <input type="text" name="prenom" placeholder="Votre prénom" required />
                 </div>
                 <div class="form-group">
                   <label>Nom *</label>
-                  <input type="text" placeholder="Votre nom" required />
+                  <input type="text" name="nom" placeholder="Votre nom" required />
                 </div>
               </div>
               <div class="form-group">
                 <label>Email *</label>
-                <input type="email" placeholder="votre@email.fr" required />
+                <input type="email" name="email" placeholder="votre@email.fr" required />
               </div>
               <div class="form-group">
                 <label>Téléphone</label>
-                <input type="tel" placeholder="+33 6 00 00 00 00" />
+                <input type="tel" name="telephone" placeholder="+33 6 00 00 00 00" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Date souhaitée *</label>
+                  <input type="date" name="date" required />
+                </div>
+                <div class="form-group">
+                  <label>Heure souhaitée</label>
+                  <div class="select-wrap">
+                    <select name="heure">
+                      <option value="">Choisir un créneau</option>
+                      <option>10:00</option>
+                      <option>10:30</option>
+                      <option>11:00</option>
+                      <option>11:30</option>
+                      <option>14:00</option>
+                      <option>14:30</option>
+                      <option>15:00</option>
+                      <option>15:30</option>
+                      <option>16:00</option>
+                      <option>16:30</option>
+                      <option>17:00</option>
+                      <option>17:30</option>
+                      <option>18:00</option>
+                      <option>18:30</option>
+                    </select>
+                  </div>
+                </div>
               </div>
               <div class="form-group">
                 <label>Style de tatouage</label>
                 <div class="select-wrap">
-                  <select>
+                  <select name="style">
                     <option value="">Choisir un style...</option>
                     <option>Fine Line</option>
                     <option>Black &amp; Grey</option>
@@ -101,7 +129,7 @@
               <div class="form-group">
                 <label>Zone du corps</label>
                 <div class="select-wrap">
-                  <select>
+                  <select name="zone">
                     <option value="">Choisir une zone...</option>
                     <option>Bras / Avant-bras</option>
                     <option>Épaule / Omoplate</option>
@@ -116,17 +144,20 @@
               </div>
               <div class="form-group">
                 <label>Décrivez votre projet *</label>
-                <textarea placeholder="Décrivez votre idée de tatouage, la taille approximative, les références visuelles si vous en avez..." rows="5" required></textarea>
+                <textarea name="description" placeholder="Décrivez votre idée de tatouage, la taille approximative, les références visuelles si vous en avez..." rows="5" required></textarea>
               </div>
               <div class="form-group form-group--file">
                 <label>Références visuelles</label>
                 <div class="file-drop" id="fileDrop">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                  <span>Glissez vos images ici ou <u>parcourir</u></span>
-                  <input type="file" multiple accept="image/*" />
+                  <span id="fileDropText">Glissez vos images ici ou <u>parcourir</u></span>
+                  <input type="file" name="images" id="fileInput" multiple accept="image/*" />
                 </div>
               </div>
-              <button type="submit" class="btn-primary btn-full"><span>Envoyer ma demande</span></button>
+              <div id="formSuccess" style="display:none; padding: 1rem; border: 1px solid var(--gold); color: var(--gold); font-size: 0.85rem; text-align: center;">
+                ✓ Votre demande a bien été envoyée ! Nous vous répondons sous 24h.
+              </div>
+              <button type="submit" class="btn-primary btn-full" id="submitBtn"><span>Envoyer ma demande</span></button>
             </form>
           </div>
         </div>
@@ -144,5 +175,6 @@
     </div>
   </footer>
   <script src="main.js"></script>
+  <script src="contact.js"></script>
 </body>
 </html>

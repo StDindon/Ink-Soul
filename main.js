@@ -271,3 +271,135 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
 });
+
+// =============================================
+// CONTACT FORM — TATTOO SITE
+// =============================================
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  const form = document.getElementById('contactForm');
+  const fileInput = document.getElementById('fileInput');
+  const fileDrop = document.getElementById('fileDrop');
+  const fileDropText = document.getElementById('fileDropText');
+  const submitBtn = document.getElementById('submitBtn');
+  const formSuccess = document.getElementById('formSuccess');
+
+  let selectedFiles = [];
+
+  // --- DRAG & DROP ---
+  fileDrop.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    fileDrop.style.borderColor = 'var(--gold)';
+  });
+
+  fileDrop.addEventListener('dragleave', () => {
+    fileDrop.style.borderColor = '';
+  });
+
+  fileDrop.addEventListener('drop', (e) => {
+    e.preventDefault();
+    fileDrop.style.borderColor = '';
+    const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+    handleFiles(files);
+  });
+
+  fileInput.addEventListener('change', () => {
+    const files = Array.from(fileInput.files);
+    handleFiles(files);
+  });
+
+  function handleFiles(files) {
+    selectedFiles = files;
+    if (files.length > 0) {
+      fileDropText.innerHTML = `✓ ${files.length} image${files.length > 1 ? 's' : ''} sélectionnée${files.length > 1 ? 's' : ''}`;
+      fileDrop.style.borderColor = 'var(--gold)';
+    } else {
+      fileDropText.innerHTML = 'Glissez vos images ici ou <u>parcourir</u>';
+      fileDrop.style.borderColor = '';
+    }
+  }
+
+  // --- IMAGE COMPRESSION ---
+  function compressImage(file, maxWidth = 1200, quality = 0.75) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let width = img.width;
+          let height = img.height;
+
+          if (width > maxWidth) {
+            height = Math.round((height * maxWidth) / width);
+            width = maxWidth;
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const base64 = canvas.toDataURL('image/jpeg', quality);
+          resolve({
+            name: file.name,
+            data: base64.split(',')[1], // retire le prefix data:image/jpeg;base64,
+            type: 'image/jpeg'
+          });
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // --- FORM SUBMIT ---
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      submitBtn.querySelector('span').textContent = 'Envoi en cours...';
+      submitBtn.disabled = true;
+
+      // Compresse toutes les images
+      const images = await Promise.all(selectedFiles.map(f => compressImage(f)));
+
+      const data = {
+        prenom: form.querySelector('[name="prenom"]').value,
+        nom: form.querySelector('[name="nom"]').value,
+        email: form.querySelector('[name="email"]').value,
+        telephone: form.querySelector('[name="telephone"]').value,
+        date: form.querySelector('[name="date"]').value,
+        heure: form.querySelector('[name="heure"]').value,
+        style: form.querySelector('[name="style"]').value,
+        zone: form.querySelector('[name="zone"]').value,
+        description: form.querySelector('[name="description"]').value,
+        images: images // tableau d'images compressées en base64
+      };
+
+      try {
+        await fetch('WEBHOOK_URL_ICI', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        formSuccess.style.display = 'block';
+        form.reset();
+        selectedFiles = [];
+        fileDropText.innerHTML = 'Glissez vos images ici ou <u>parcourir</u>';
+        fileDrop.style.borderColor = '';
+
+      } catch (err) {
+        console.error('Erreur envoi formulaire:', err);
+        alert('Une erreur est survenue. Veuillez réessayer.');
+      } finally {
+        submitBtn.querySelector('span').textContent = 'Envoyer ma demande';
+        submitBtn.disabled = false;
+      }
+    });
+  }
+
+});
